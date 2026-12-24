@@ -1,0 +1,22 @@
+name: Release
+on:
+  push:
+    tags: ["v*", "[0-9]*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check tag and package the theme
+        run: |
+          test "${GITHUB_REF_NAME#v}" = "$(jq -er .version manifest.json)"
+          ./package.sh
+          unzip -t theme.zip
+      - name: Publish the tagged version once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" theme.zip --verify-tag --title "$GITHUB_REF_NAME" --generate-notes

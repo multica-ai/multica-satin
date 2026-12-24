@@ -1,0 +1,404 @@
+/* Satin · half-depth finish. Only the issue form and the composer
+   opt into the roomier geometry. Other buttons keep their sizing. */
+.theme-light {
+  --satin-ink: color-mix(in oklab, var(--brand) 19%, #0b0b0c);
+  --satin-edge: color-mix(in oklab, var(--satin-ink) 8.5%, transparent);
+  --satin-contact: color-mix(in oklab, var(--satin-ink) 6.5%, transparent);
+  --satin-cast: color-mix(in oklab, var(--satin-ink) 10.5%, transparent);
+  --satin-selection: linear-gradient(var(--surface-raised), color-mix(in oklab, var(--surface-hover) 50%, var(--surface-raised)));
+  --satin-rim: inset 0 0 0 0 transparent;
+  --satin-top: color-mix(in oklab, white 12%, var(--primary));
+  --satin-base: var(--primary);
+  --satin-face: linear-gradient(color-mix(in oklab, var(--brand) 1%, var(--surface)),
+    color-mix(in oklab, var(--surface-selected) 42%, var(--surface-raised)));
+  --satin-lift: inset 0 1px 0 rgb(255 255 255 / 50%), 0 1px 2px -.25px var(--satin-contact);
+  --satin-well: color-mix(in oklab, var(--surface-selected) 95%, #0b0b0c);
+  --satin-line: color-mix(in oklab, var(--border) 50%, transparent);
+  --satin-chip-border: var(--satin-edge);
+}
+
+.theme-dark {
+  --satin-edge: rgb(0 0 0 / 31%);
+  --satin-contact: rgb(11 11 12 / 26%);
+  --satin-cast: rgb(0 0 0 / 25%);
+  --satin-rim: inset 0 0 0 1px rgb(255 255 255 / 5.75%);
+  --satin-top: color-mix(in oklab, white 50%, var(--primary));
+  --satin-base: color-mix(in oklab, #0b0b0c 4%, var(--primary));
+  --satin-face: linear-gradient(color-mix(in oklab, white 7%, var(--surface-raised)),
+    color-mix(in oklab, white 3%, var(--surface-raised)));
+  --satin-selection: var(--satin-face);
+  --satin-lift: 0 1px 2px -1px var(--satin-contact);
+  --satin-well: color-mix(in oklab, #0b0b0c 70%, var(--surface));
+  --satin-line: rgb(0 0 0 / 17.5%);
+  --satin-chip-border: rgb(255 255 255 / 5%);
+}
+
+.theme-light,
+.theme-dark {
+  --satin-press: translate 110ms cubic-bezier(.18,.76,.22,1), box-shadow 110ms cubic-bezier(.18,.76,.22,1), filter 100ms;
+  --satin-groove: inset 0 1px 2px var(--satin-contact), inset 0 0 0 1px var(--satin-line);
+  --satin-tray: color-mix(in oklab, var(--satin-well) 50%, var(--surface-hover));
+  --satin-fold: color-mix(in oklab, var(--surface-hover) 50%, var(--surface-raised));
+  --floating-shadow: var(--satin-rim), 0 0 0 1px var(--satin-edge),
+    0 1px 3px var(--satin-contact), 0 14px 36px -10px var(--satin-cast);
+  --menu-shadow: var(--satin-rim), 0 0 0 1px var(--satin-edge),
+    0 1px 3px var(--satin-contact), 0 10px 24px -6px var(--satin-cast);
+  --button-primary-border: color-mix(in oklab, var(--primary) 50%, transparent);
+  --switch-checked-background: var(--brand);
+  --switch-checked-thumb: white;
+  --switch-unchecked-thumb: white;
+}
+
+/* Keep disabled and busy actions flat. */
+[data-slot="button"][data-variant="default"]:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  background-clip: border-box;
+  background-image: linear-gradient(var(--satin-top), var(--satin-base));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 13%),
+    0 1px 2px var(--satin-cast), 0 2px 4px -1px var(--satin-contact);
+}
+@media (hover: hover) {
+  [data-slot="button"][data-variant="default"]:not(:disabled, [aria-disabled="true"], [aria-busy="true"]):hover {
+    filter: brightness(1.045);
+  }
+}
+[data-slot="button"][data-variant="default"]:not(:disabled, [aria-disabled="true"], [aria-busy="true"]):active {
+  filter: brightness(.95);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 22.5%);
+}
+
+[data-slot="button"][data-variant="default"] [data-slot="kbd"] {
+  color: inherit;
+  border-color: transparent;
+  background-color: color-mix(in oklab, currentColor 9%, transparent);
+}
+
+/* A clearable pill has a shared surface for both actions. Restrict small
+   shadows to form controls so toolbar and row icons stay flat. */
+:is([data-slot="dialog-content"], [data-mc="chat-input"], [data-mc="settings-page"])
+:is(
+  [data-mc="pill-button"]:not(:has(:disabled)),
+  [data-mc="chat-add"],
+  [data-slot="button"]:is([data-variant="outline"], [data-variant="secondary"]):not([data-size^="icon"])
+):not(:disabled, [aria-disabled="true"], [aria-invalid="true"]) {
+  background-image: var(--satin-face);
+  border-color: var(--satin-chip-border);
+  box-shadow: var(--satin-lift);
+
+  &:hover {
+    filter: brightness(1.03);
+  }
+  &:is(:active, [aria-expanded="true"], :has([aria-expanded="true"])) {
+    background-image: none;
+    filter: none;
+    background-color: var(--satin-tray);
+    border-color: transparent;
+    box-shadow: var(--satin-groove);
+  }
+}
+
+[data-slot="switch"]:not([aria-invalid="true"]) {
+  box-shadow: var(--satin-groove);
+}
+[data-slot="switch"][aria-checked="true"]:not([aria-invalid="true"]) {
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 11%);
+}
+[data-slot="switch-thumb"] {
+  background-image: linear-gradient(white, color-mix(in oklab, #0b0b0c 4.5%, white));
+  box-shadow: 0 1px 2px rgb(0 0 0 / 17%);
+}
+
+[data-mc="assignee-track"],
+[data-mc="segmented-toggle"],
+[data-slot="tabs-list"][data-variant="default"] {
+  background-color: color-mix(in oklab, var(--satin-tray) 63%, var(--surface-hover));
+  box-shadow: var(--satin-groove);
+}
+[data-mc="segmented-toggle-indicator"],
+[data-slot="tabs-list"][data-variant="default"] [data-slot="tabs-indicator"],
+[data-mc="assignee-chip"][data-selected="true"] {
+  background-image: var(--satin-selection);
+  box-shadow: 0 0 0 .5px var(--satin-edge), 0 1px 2px var(--satin-contact),
+    0 2px 4px -1px var(--satin-contact);
+}
+
+/* Leave focus, validation and the editor's own framing to the app. */
+:is([data-slot="input"], [data-slot="textarea"]):not(:disabled, :focus-within, [aria-invalid="true"]) {
+  box-shadow: inset 0 1px 2px var(--satin-contact);
+}
+
+[data-slot="dialog-content"]:has([data-mc="issue-form-section"]),
+[data-mc="chat-input"] {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Only constrain the compact desktop dialog. Expanded mode, short
+   viewports and the software keyboard keep the app's height rules. */
+@media (min-width: 640px) and (min-height: 501px) {
+  [data-slot="dialog-content"]:has([data-mc="issue-form-section"][data-expanded="false"]) {
+    max-height: 380px;
+  }
+  /* Keep the actions in view when the title wraps. */
+  [data-mc="issue-form-section"][data-section="title"] {
+    flex-shrink: 1;
+    min-height: 2.25rem;
+    overflow-y: auto;
+  }
+  [data-mc="issue-form-section"][data-section="description"] {
+    min-height: 3.5rem;
+  }
+}
+[data-slot="dialog-content"]:has([data-mc="issue-form-section"]) {
+  border-radius: 18px;
+  box-shadow: var(--floating-shadow);
+}
+[data-mc="issue-form-section"] {
+  --satin-pad: 22px;
+  padding-inline: var(--satin-pad);
+
+  &[data-section="header"] {
+    padding: 14px calc(var(--satin-pad) - 5px) 0 var(--satin-pad);
+  }
+  &[data-section="assignees"] {
+    padding-block: 18px 22px;
+  }
+  &[data-section="title"] [role="textbox"] {
+    letter-spacing: -.015em;
+  }
+  &[data-section="properties"] {
+    gap: 8px;
+    padding-block: 8px 20px;
+  }
+  &[data-section="footer"] {
+    background-color: var(--satin-fold);
+    border-color: var(--surface-border);
+    padding: 14px var(--satin-pad) 15px calc(var(--satin-pad) - 6px);
+  }
+}
+[data-mc="assignee-bar"] {
+  gap: 12px;
+  font-size: var(--text-label);
+}
+[data-mc="assignee-track"] {
+  gap: 0;
+  padding: 3px;
+  border-radius: 11px;
+  line-height: 18px;
+}
+[data-mc="assignee-chip"] {
+  height: 28px;
+  min-width: 86px;
+  border-radius: 8px;
+  /* The track has round corners. Use the same arc 3px inside it. */
+  corner-shape: round !important;
+  font-weight: 500;
+  --satin-clear: 20px;
+  --satin-inset: 13.5px;
+
+  & [aria-pressed] {
+    flex-grow: 1;
+    justify-content: center;
+    padding-inline: var(--satin-inset);
+  }
+  /* Reserve the same space before and after selection, even for long names. */
+  & [aria-pressed="true"] {
+    padding-inline: calc(var(--satin-inset) - var(--satin-clear) / 2);
+  }
+  & button:not([aria-pressed]) {
+    width: var(--satin-clear);
+    justify-content: center;
+    padding-inline: 0;
+  }
+  & button:focus-visible {
+    border-radius: 6px;
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+  &[data-selected="true"], &:hover {
+    background-color: transparent;
+    color: var(--foreground);
+  }
+}
+/* A pointer entering the choice or keyboard focus reveals the clear action.
+   Coarse pointers and compact layouts keep the two actions side by side. */
+@media (min-width: 640px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  [data-mc="assignee-chip"][data-selected="true"]:not(:hover, :has(:focus-visible)) {
+    & [aria-pressed] { padding-inline: var(--satin-inset); }
+    & button:not([aria-pressed]) {
+      margin-inline-start: calc(-1 * var(--satin-clear));
+      pointer-events: none;
+      opacity: 0;
+    }
+  }
+}
+[data-mc="issue-form-section"][data-section="properties"] [data-mc="pill-button"] {
+  height: 28px;
+  padding-inline: 9px;
+  border-radius: 8px;
+  font-size: var(--text-label);
+  font-weight: 450;
+
+  &:has(button) {
+    padding-inline: 1px;
+  }
+  &:is(button) svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+[data-mc="issue-form-section"][data-section="footer"] {
+  & label {
+    gap: 8px;
+    font-size: var(--text-label);
+  }
+  & [data-slot="switch"] {
+    width: 34px;
+    height: 20px;
+    padding: 1px;
+    border-color: transparent;
+  }
+  & [data-slot="switch-thumb"] {
+    width: 16px;
+    height: 16px;
+  }
+  & [data-slot="button"][data-variant="default"] {
+    height: 34px;
+    margin-inline-start: 9px;
+    padding-inline: 13px 9px;
+    border-radius: 10px;
+    --button-gap-sm: 6px;
+  }
+  & [data-slot="kbd"] {
+    height: 20px;
+    padding-inline: .34em;
+    gap: 0;
+    border-radius: 5px;
+    box-shadow: none;
+  }
+}
+@media (max-width: 639px), (max-height: 500px) {
+  [data-mc="issue-form-section"] {
+    --satin-pad: 16px;
+
+    &[data-section="assignees"] { padding-block: 8px 12px; }
+    &[data-section="properties"] { padding-block: 8px 12px; }
+    &[data-section="footer"] { padding-block: 10px; }
+  }
+  [data-mc="assignee-bar"] { gap: 8px; }
+  [data-mc="assignee-chip"] {
+    min-width: 82px;
+    font-size: var(--text-caption);
+
+    & [aria-pressed] { gap: 4px; }
+  }
+  [data-mc="assignee-chip"],
+  [data-mc="issue-form-section"][data-section="properties"] [data-mc="pill-button"] { height: 32px; }
+  [data-mc="issue-form-section"][data-section="footer"] {
+    & label { font-size: var(--text-caption); }
+    & [data-slot="button"][data-variant="default"] {
+      height: 36px;
+      margin-inline-start: 0;
+      padding-inline: 10px;
+    }
+  }
+}
+
+/* One contour. The editor can shrink inside the app's height cap.
+   A text-labelled queue action must be free to grow past the circle. */
+[data-mc="chat-input"] {
+  border-radius: 19px;
+  padding-inline: 1px;
+  border-color: transparent;
+  background-image: linear-gradient(var(--surface-raised) 62%, var(--satin-fold));
+  box-shadow: var(--satin-rim), 0 0 0 1px var(--satin-edge),
+    0 1px 2px var(--satin-contact), 0 6px 16px -6px var(--satin-cast);
+
+  &:focus-within {
+    border-color: color-mix(in oklab, var(--foreground) 13%, transparent);
+    box-shadow: 0 1px 2px var(--satin-contact), 0 6px 16px -6px var(--satin-cast);
+  }
+  & [data-mc="pill-button"] {
+    min-height: 25px;
+    font-weight: 450;
+    padding-inline: 3px;
+    border-radius: 8px;
+  }
+  & [data-mc="chat-add"] {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--satin-chip-border);
+    border-radius: 50%;
+  }
+  & [data-slot="button"][data-variant="default"][data-size="icon-sm"] {
+    min-width: 32px;
+    height: 32px;
+    margin-inline-start: 4px;
+    border-radius: 999px;
+  }
+}
+/* These controls use different native avatar sizes. Scale the artwork
+   along with the circle. Tint only emoji, leaving photos and initials alone. */
+[data-mc="assignee-chip"]:nth-child(2 of [data-mc="assignee-chip"]) {
+  --satin-tint: var(--brand) 14%;
+}
+[data-mc="assignee-chip"]:nth-child(3 of [data-mc="assignee-chip"]) {
+  --satin-tint: var(--success) 13%;
+}
+:is([data-mc="assignee-chip"], [data-mc="chat-window"] [data-mc="chat-input"] button) [data-mc="avatar"] {
+  width: 20px !important;
+  height: 20px !important;
+  font-size: 9px !important;
+
+  &:has([role="img"]) {
+    background-color: color-mix(in oklab, var(--satin-tint, var(--priority-high) 18%), var(--surface));
+  }
+  & [role="img"] {
+    font-size: 11.6px !important;
+  }
+}
+[data-mc="chat-window"] [data-mc="chat-input"] button:has([data-mc="avatar"]) {
+  line-height: 0;
+  padding: 6px;
+  gap: 6px;
+  color: var(--muted-foreground);
+}
+[data-mc="chat-input-editor"] {
+  padding: 14px 15px 12px;
+
+  & [data-mc="content"][contenteditable] {
+    min-height: 54px;
+  }
+}
+
+/* Only the active surface moves. Adjacent click targets stay put. */
+:is([data-mc="issue-form-section"][data-section="footer"], [data-mc="chat-input"])
+[data-slot="button"][data-variant="default"] {
+  scale: none;
+  transition: var(--satin-press);
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+      translate: 0 .75px;
+    }
+  }
+}
+:is([data-mc="issue-form-section"], [data-mc="chat-input"]) :is([data-mc="pill-button"], [data-mc="chat-add"]) {
+  scale: none;
+  transition: var(--satin-press);
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:is(:active, [aria-expanded="true"], :has([aria-expanded="true"])):not(:disabled, :has(:disabled)) {
+      translate: 0 .5px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="button"]:is([data-variant="default"], [data-variant="outline"], [data-variant="secondary"]),
+  [data-slot="switch-thumb"] {
+    scale: none;
+  }
+  [data-slot="button"], [data-slot="switch"], [data-slot="switch-thumb"],
+  [data-slot="tabs-indicator"], [data-mc="pill-button"], [data-mc="assignee-chip"], [data-mc="chat-input"] {
+    transition-duration: 0s !important;
+  }
+}
