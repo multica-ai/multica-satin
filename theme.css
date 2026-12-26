@@ -74,7 +74,8 @@
 
 /* A clearable pill has a shared surface for both actions. Restrict small
    shadows to form controls so toolbar and row icons stay flat. */
-:is([data-slot="dialog-content"], [data-mc="chat-input"], [data-mc="settings-page"])
+:is([data-slot="dialog-content"], [data-mc="issue-form-section"][data-section="properties"],
+    [data-mc="chat-input"], [data-mc="settings-page"])
 :is(
   [data-mc="pill-button"]:not(:has(:disabled)),
   [data-mc="chat-add"],
@@ -131,19 +132,16 @@
   -webkit-font-smoothing: antialiased;
 }
 
-/* Only constrain the compact desktop dialog. Expanded mode, short
-   viewports and the software keyboard keep the app's height rules. */
+/* Both composers share controls. Only dialogs need section padding and
+   a tinted footer. Let the app size the dialog and wrap the tab toolbar. */
 @media (min-width: 640px) and (min-height: 501px) {
-  [data-slot="dialog-content"]:has([data-mc="issue-form-section"][data-expanded="false"]) {
-    max-height: 380px;
-  }
   /* Keep the actions in view when the title wraps. */
-  [data-mc="issue-form-section"][data-section="title"] {
+  [data-slot="dialog-content"] [data-mc="issue-form-section"][data-section="title"] {
     flex-shrink: 1;
     min-height: 2.25rem;
     overflow-y: auto;
   }
-  [data-mc="issue-form-section"][data-section="description"] {
+  [data-slot="dialog-content"] [data-mc="issue-form-section"][data-section="description"] {
     min-height: 3.5rem;
   }
 }
@@ -151,7 +149,7 @@
   border-radius: 18px;
   box-shadow: var(--floating-shadow);
 }
-[data-mc="issue-form-section"] {
+[data-slot="dialog-content"] [data-mc="issue-form-section"] {
   --satin-pad: 22px;
   padding-inline: var(--satin-pad);
 
@@ -159,14 +157,14 @@
     padding: 14px calc(var(--satin-pad) - 5px) 0 var(--satin-pad);
   }
   &[data-section="assignees"] {
-    padding-block: 18px 22px;
+    padding-block: 14px 16px;
   }
   &[data-section="title"] [role="textbox"] {
     letter-spacing: -.015em;
   }
   &[data-section="properties"] {
     gap: 8px;
-    padding-block: 8px 20px;
+    padding-block: 8px 16px;
   }
   &[data-section="footer"] {
     background-color: var(--satin-fold);
@@ -276,7 +274,7 @@
   }
 }
 @media (max-width: 639px), (max-height: 500px) {
-  [data-mc="issue-form-section"] {
+  [data-slot="dialog-content"] [data-mc="issue-form-section"] {
     --satin-pad: 16px;
 
     &[data-section="assignees"] { padding-block: 8px 12px; }
